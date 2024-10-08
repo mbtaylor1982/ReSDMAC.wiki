@@ -1,5 +1,4 @@
 # SCSI FSM
-# SCSI FSM
 
 ***
 
