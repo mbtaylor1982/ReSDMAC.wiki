@@ -1,10 +1,4 @@
-# SCSI FSM
-
-***
-
-## DMAC SCSI Interface state machine
-
-***
+# SCSI FSM - DMAC SCSI Interface state machine
 
 ### INPUTS:
 
