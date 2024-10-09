@@ -1,5 +1,10 @@
 # SCSI FSM - DMAC SCSI Interface state machine
 
+## Summary
+
+This FSM (Finite State Machine) controls the access cycles used to transfer data to and from the WDC33C93A SCSI controller. 
+It is responsible for accessing the WDC33C93A registers and for responding to DMA cycles in coordination with the CPU FSM.
+
 ### INPUTS:
 
 | Signal    | Description                                                                                |
