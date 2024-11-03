@@ -37,8 +37,13 @@
   - [1.6. SDMAC TIMING DATA](#16-sdmac-timing-data)
     - [1.6.1. Timing diagrams](#161-timing-diagrams)
       - [WTC Register](#wtc-register)
-      - [WTC Read](#wtc-read)
-      - [WTC Write](#wtc-write)
+        - [WTC Write](#wtc-write)
+        - [WTC Read](#wtc-read)
+      - [CONTR Register](#contr-register)
+        - [CONTR Write](#contr-write)
+      - [SCSI](#scsi)
+        - [SCSI Read](#scsi-read)
+        - [SCSI Write](#scsi-write)
 
 
 # 1. SDMAC 390537 (Super Direct Memory Access Controller)
@@ -462,10 +467,32 @@ The SDMAC runs asynchronously with the SCSI peripheral device (in A3000 the WD33
 
 #### WTC Register
 
-#### WTC Read
+##### WTC Write
+
+![WTC_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/WTC_Write.json)
+
+##### WTC Read
 
 ![WTC_read](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/WTC_Read.json)
 
-#### WTC Write
+#### CONTR Register
 
-![WTC_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/WTC_Write.json)
+##### CONTR Write
+
+![CONTR_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/CONTR_1_Write.json)
+
+#### SCSI
+
+##### SCSI Read
+
+![SCSI_read](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_ReadAddr1.json)
+![SCSI_read](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_ReadAddr2.json)
+![SCSI_read](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_ReadAddr3.json)
+![SCSI_read](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_ReadAddr4.json)
+
+##### SCSI Write
+
+![SCSI_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_WriteAddr_1.json)
+![SCSI_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_WriteAddr_2.json)
+![SCSI_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_WriteAddr_3.json)
+![SCSI_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_WriteAddr_4.json)
