@@ -35,7 +35,10 @@
     - [1.5.13. PORT2 (Address range: ```$60 - $6C```) — read/write {#PORT2}](#1513-port2-address-range-60---6c--readwrite-port2)
     - [1.5.14. PORT1B (Address range: ```$70 - $7C```) — read/write {#PORT1B}](#1514-port1b-address-range-70---7c--readwrite-port1b)
   - [1.6. SDMAC TIMING DATA](#16-sdmac-timing-data)
-    - [1.6.1. Example timing diagram](#161-example-timing-diagram)
+    - [1.6.1. Timing diagrams](#161-timing-diagrams)
+      - [WTC Register](#wtc-register)
+      - [WTC Read](#wtc-read)
+      - [WTC Write](#wtc-write)
 
 
 # 1. SDMAC 390537 (Super Direct Memory Access Controller)
@@ -455,74 +458,14 @@ The maximum clock rate for SCLK is 25 MHz.
 
 The SDMAC runs asynchronously with the SCSI peripheral device (in A3000 the WD33C93A runs at 14.3 MHz).
 
-### 1.6.1. Example timing diagram
+### 1.6.1. Timing diagrams
 
-```wavedrom
-{
-    "signal": [
-        {
-            "name": "SCLK",
-            "wave": "p........."
-        },
-        {
-            "name": "_CS",
-            "wave": "1.0.....1."
-        },
-        {
-            "name": "ADDR",
-            "wave": "x.3.....x.",
-            "data": "0x40"
-        },
-        {
-            "name": "DATA",
-            "wave": "x..5....x.",
-            "data": "0x005500aa"
-        },
-        {
-            "name": "R_W",
-            "wave": "1.0.....1."
-        },
-        {
-            "name": "_AS",
-            "wave": "1..0....1."
-        },
-        {
-            "name": "_DS",
-            "wave": "1...0...1."
-        },
-        {
-            "name": "_DSACK0",
-            "wave": "1......01.",
-        },
-        {
-            "name": "_DSACK1",
-            "wave": "1......01.",
-        },
-        {},
-        ['WDC33C93',
-            {
-                "name": "_CSS",
-                "wave": "1....0...1"
-            },
-            {
-                "name": "_IOW",
-                "wave": "1....0..1."
-            },
-            {
-                "name": "PDATA",
-                "wave": "x....5..x.",
-                "data": "0xaaaa"
-            }
-        ]
-    ],
-    "head": {
-        "text": "Write to WD33C93 controller"
-    },
-    "foot": {
-        "text": "SCLK:25Mhz (T:40ns)"
-    }
-}
-```
+#### WTC Register
 
-![test](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/SCSI_Write.json)
+#### WTC Read
 
+![WTC_read](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/WTC_Read.json)
+
+#### WTC Write
+
+![WTC_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/WTC_Write.json)
