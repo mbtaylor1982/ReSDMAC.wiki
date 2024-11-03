@@ -36,12 +36,12 @@
     - [1.5.14. PORT1B (Address range: ```$70 - $7C```) — read/write {#PORT1B}](#1514-port1b-address-range-70---7c--readwrite-port1b)
   - [1.6. SDMAC TIMING DATA](#16-sdmac-timing-data)
     - [1.6.1. Timing diagrams](#161-timing-diagrams)
-      - [WTC Register](#wtc-register)
+      - [1.6.1.1. WTC Register](#1611-wtc-register)
         - [WTC Write](#wtc-write)
         - [WTC Read](#wtc-read)
-      - [CONTR Register](#contr-register)
+      - [1.6.1.2. CONTR Register](#1612-contr-register)
         - [CONTR Write](#contr-write)
-      - [SCSI](#scsi)
+      - [1.6.1.3. SCSI](#1613-scsi)
         - [SCSI Read](#scsi-read)
         - [SCSI Write](#scsi-write)
 
@@ -465,7 +465,7 @@ The SDMAC runs asynchronously with the SCSI peripheral device (in A3000 the WD33
 
 ### 1.6.1. Timing diagrams
 
-#### WTC Register
+#### 1.6.1.1. WTC Register
 
 ##### WTC Write
 
@@ -475,13 +475,13 @@ The SDMAC runs asynchronously with the SCSI peripheral device (in A3000 the WD33
 
 ![WTC_read](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/WTC_Read.json)
 
-#### CONTR Register
+#### 1.6.1.2. CONTR Register
 
 ##### CONTR Write
 
 ![CONTR_write](https://svg.wavedrom.com/github/mbtaylor1982/ReSDMAC/main/Docs/TimingDiagrams/CONTR_1_Write.json)
 
-#### SCSI
+#### 1.6.1.3. SCSI
 
 ##### SCSI Read
 
