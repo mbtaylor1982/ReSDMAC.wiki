@@ -62,6 +62,92 @@ It is responsible for accessing the WDC33C93A registers and for responding to DM
 -- *RE             \_______________/                       \_______________/
 ```
 
+#### State Diagram
+
+```mermaid
+---
+title: SCSI FSM
+---
+stateDiagram-v2
+    
+    [*] --> IDLE_DMA_RD
+    
+    IDLE_DMA_RD --> S2F_1 :SCSI to FIFO       
+    IDLE_DMA_RD --> CPUREQ
+    IDLE_DMA_RD --> IDLE_DMA_WR
+    IDLE_DMA_RD --> IDLE_DMA_RD
+
+    
+    IDLE_DMA_WR --> CPUREQ
+    IDLE_DMA_WR --> F2S_1 :FIFO to SCSI
+
+
+    CPUREQ --> S2C_1 :SCSI to CPU
+    CPUREQ --> C2S_1 :CPU to SCSI
+
+    C2S_1 --> C2S_2
+    C2S_2 --> C2S_3
+    C2S_3 --> C2S_4
+    C2S_4 --> C2S_5
+    C2S_5 --> C2S_5  : wait for DSACK
+
+
+
+    S2C_1 --> S2C_2
+    S2C_2 --> S2C_3
+    S2C_3 --> S2C_4
+    S2C_4 --> S2C_5
+    S2C_5 --> S2C_6
+    S2C_6 --> S2C_6 : wait for DSACK
+
+    
+
+    F2S_1 --> F2S_2
+    F2S_2 --> F2S_3
+    F2S_3 --> F2S_4
+    F2S_4 --> IDLE_DMA_WR
+
+    S2F_1 --> S2F_2
+    S2F_2 --> S2F_3
+    S2F_3 --> S2F_4
+
+    state end <<join>>
+    IDLE_DMA_WR --> end
+    C2S_5 --> end
+    S2C_6 --> end
+    S2F_4 --> end
+    end --> IDLE_DMA_RD
+```
+* s0 = IDLE_DMA_RD
+
+* s1 = S2F_1
+* s2 = S2F_2
+* s3 = S2F_3
+* s6 = S2F_4
+
+* s7 = IDLE_DMA_WR
+
+* s8 = F2S_1
+* s9 = F2S_2
+* s10 = F2S_3
+* s13 = F2S_4
+
+* s50 = CPUREQ
+
+* s51 = C2S_1
+* s52 = C2S_2
+* s53 = C2S_3
+* s54 = C2S_4
+* s55 = C2S_5
+
+* s60 = S2C_1 
+* s61 = S2C_2 
+* s62 = S2C_3 
+* s63 = S2C_4 
+* s64 = S2C_5 
+* s65 = S2C_6 
+
+
 #### DMA read from SCSI device
 ```
 s0: 
