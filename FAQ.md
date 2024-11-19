@@ -7,3 +7,37 @@
 **Q2: What revision of Ramsey works with the ReSDMAC ?**
 
 **A2:** ReSDMAC can work with either revision of Ramsey, For Ramsey Rev 7 there are no special instructions it is simply PnP. To function correctly with a REV 4 Ramsey, set the transfer mask in HDToolBox to `0x7fffffc` for each partition.
+
+**Q3: What improvements will the ReSDMAC offer over the original SDMAC?**
+
+**A3:** The ReSDMAC aims to improve compatibility with accelerators by providing more consistent signal timing though the use of a PLL for generating the phase shifted clk signals. Timing often appears to be an issue with the original SDMAC chips.
+
+**Q4: Can you provide details about the SDMAC timing issues?**
+
+**A4:**> [!NOTE]
+> *The following is all speculation, however it is based on my observations of the SDMAC internal circuitry.*
+
+Inside the SDMAC phase shifted versions of the 25Mhz system clock are produced by chaining together up to six buffers (other custom chips like Ramsey, Gary and Buster take a CLK90 signal as an input). The phase shift in degrees can be calculated using the following formula:
+
+----------
+
+```math
+\begin{equation}
+ps  = 360 \times \frac{td}{p}
+\end{equation}
+```
+
+- $p = 40ns$ = *Time period of clk signal @ 25Mhz.*
+- $td = n \times pd$ = *Signal delay time.*
+- $n = 6$ = *Number of buffers in the chain.*
+- $pd = 3ns ± 1ns$ = *Typical propagation delay for similar 2 micron cmos gate arrays of the era*
+
+----------
+
+These propagation delays would  likely vary within the tolerance from chip to chip depending on various variables such as location on the wafer during manufacturing and temperature when operating.
+
+- if we assume that pd = 2ns, then phase shift = 108 degrees.
+- if we assume that pd = 3ns, then phase shift = 162 degrees.
+- if we assume that pd = 4ns, then phase shift = 216 degrees.
+
+it's clear to see the tolerance in the propagation delay can give rise to significant differences in the phase shift for these clk signals. This I believe is likely the cause of the SDMAC lottery with timing.
