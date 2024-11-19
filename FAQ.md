@@ -19,7 +19,7 @@
 > [!NOTE]
 > *The following is all speculation, however it is based on my observations of the SDMAC internal circuitry.*
 
-Inside the SDMAC phase shifted versions of the 25Mhz system clock are produced by chaining together up to six buffers (other custom chips like Ramsey, Gary and Buster take a CLK90 signal as an input). The phase shift in degrees can be calculated using the following formula:
+Inside the SDMAC phase shifted versions of the 25Mhz system clock are produced by chaining together up to six inverters (other custom chips like Ramsey, Gary and Buster take a CLK90 signal as an input). The phase shift in degrees can be calculated using the following formula:
 
 ----------
 
@@ -31,7 +31,7 @@ ps  = 360 \times \frac{td}{p}
 
 - $p = 40ns$ = *Time period of clk signal @ 25Mhz.*
 - $td = n \times pd$ = *Signal delay time.*
-- $n = 6$ = *Number of buffers in the chain.*
+- $n = 6$ = *Number of inverters in the chain.*
 - $pd = 3ns ± 1ns$ = *Typical propagation delay for similar 2 micron cmos gate arrays of the era*
 
 ----------
@@ -43,3 +43,5 @@ These propagation delays would  likely vary within the tolerance from chip to ch
 - if we assume that pd = 4ns, then phase shift = 216 degrees.
 
 it's clear to see the tolerance in the propagation delay can give rise to significant differences in the phase shift for these clk signals. This I believe is likely the cause of the SDMAC lottery with timing.
+
+For further reading on what variables could affect timing, there is an interesting article here with lots of detail [Propagation Delay in CMOS Inverters]([https://](https://technobyte.org/propagation-delay-cmos-inverters/))
