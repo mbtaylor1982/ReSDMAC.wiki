@@ -9,7 +9,8 @@
 To program the ReSDMAC board you will need a USB Blaster Cable (clones appear to work well enough)
 you will also need a copy of the Quartus Programming software.
 
-**It is important to use the linked version of the Quartus Programmer with the 10M02SCU169C8G as later versions do not with with this FPGA**
+> [!NOTE]
+> It is important to use the linked version of the Quartus Programmer with the 10M02SCU169C8G as later versions do not work with this FPGA.
 
 Download: 
 [QuartusProgrammerSetup-19.1.0.670-windows.exe](https://cdrdv2.intel.com/v1/dl/getContent/664527/664601?filename=QuartusProgrammerSetup-19.1.0.670-windows.exe)
