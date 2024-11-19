@@ -14,7 +14,9 @@
 
 **Q4: Can you provide details about the SDMAC timing issues?**
 
-**A4:**> [!NOTE]
+**A4:**
+
+> [!NOTE]
 > *The following is all speculation, however it is based on my observations of the SDMAC internal circuitry.*
 
 Inside the SDMAC phase shifted versions of the 25Mhz system clock are produced by chaining together up to six buffers (other custom chips like Ramsey, Gary and Buster take a CLK90 signal as an input). The phase shift in degrees can be calculated using the following formula:
