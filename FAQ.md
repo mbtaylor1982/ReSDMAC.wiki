@@ -17,9 +17,13 @@
 **A4:**
 
 > [!NOTE]
-> *The following is all speculation, however it is based on my observations of the SDMAC internal circuitry.*
+> *The following is all speculation; however, it is based on my observations of the SDMAC internal circuitry.*
 
-Inside the SDMAC phase shifted versions of the 25Mhz system clock are produced by chaining together up to six inverters (other custom chips like Ramsey, Gary and Buster take a CLK90 signal as an input). The phase shift in degrees can be calculated using the following formula:
+Inside the SDMAC phase-shifted versions of the 25Mhz system clock are produced by chaining together up to six inverters as shown below.
+
+![image](https://github.com/user-attachments/assets/b833069f-c274-4bdc-b6ed-b4a3d32578d3)
+
+The phase shift in degrees can be calculated using the following formula:
 
 ----------
 
@@ -43,5 +47,7 @@ These propagation delays would  likely vary within the tolerance from chip to ch
 - if we assume that pd = 4ns, then phase shift = 216 degrees.
 
 it's clear to see the tolerance in the propagation delay can give rise to significant differences in the phase shift for these clk signals. This I believe is likely the cause of the SDMAC lottery with timing.
+
+Also note other custom chips in the A3000 such as Ramsey, Gary and Buster take a CLK90 signal as an input for their phase-shifted clocks. 
 
 For further reading on what variables could affect timing, there is an interesting article here with lots of detail [Propagation Delay in CMOS Inverters]([https://](https://technobyte.org/propagation-delay-cmos-inverters/))
