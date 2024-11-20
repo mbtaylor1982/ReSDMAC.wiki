@@ -8,7 +8,7 @@ U1           | 10M04SCU169C8G                            | BGA-169 11.0x11.0mm_L
 U2           | LM1117-3.3                                | SOT-223                         | Low-Dropout Linear Regulator 3.3 Volt
 U3-U6        | SN74CBTD16210                             | TSSOP-48 6.1x12.5mm_P0.5mm      | 20-BIT FET Bus switch with level shifting, high-speed TTL-compatible. [74CBTD16210DGGR](https://www.mouser.com/ProductDetail/595-74CBTD16210DGGR)
 U7           | Winslow PLCC-84 Plug                      | PLCC-84 Plug                    | Optionally use a home made plug (stacked PCBs)
-U8           | PLCC-84_TH_pin_holes                      | TH_plug_pins                    | Pins to use with homemade plug, 1.27mm pitch Long Pin 1x40P or 1x50P [Aliexpress](https://www.aliexpress.com/item/32894911767.html) Cut to length after soldering.
+U8           | PLCC-84_TH_pin_holes                      | TH_plug_pins                    | Pins that could be used with the DIY-plug rev1d PCBs for manual fitting, L8.7mm [Aliexpress](https://www.aliexpress.com/item/32893608810.html)
 RN1          | CAY16-103J4LF RES ARRAY 4 Resistors 10k Ω | 1206                            | [CAY16-103J4LF](https://www.mouser.com/ProductDetail/652-CAY16-103J4LF)
 RN2          | CAY16-103J4LF RES ARRAY 4 Resistors 10k Ω | 1206                            | --"--
 C1-3         | Capacitor 10uF                            | 1206                            |
