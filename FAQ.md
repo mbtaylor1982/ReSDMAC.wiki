@@ -50,4 +50,4 @@ it's clear to see the tolerance in the propagation delay can give rise to signif
 
 Also note other custom chips in the A3000 such as Ramsey, Gary and Buster take a CLK90 signal as an input for their phase-shifted clocks. 
 
-For further reading on what variables could affect timing, there is an interesting article here with lots of detail [Propagation Delay in CMOS Inverters]([https://](https://technobyte.org/propagation-delay-cmos-inverters/))
+For further reading on what variables could affect timing, there is an interesting article here with lots of detail [Propagation Delay in CMOS Inverters](https://technobyte.org/propagation-delay-cmos-inverters/)
