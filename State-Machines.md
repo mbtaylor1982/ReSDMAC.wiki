@@ -2,10 +2,10 @@
 
 ## Summary
 
-This FSM (Finite State Machine) controls the access cycles used to transfer data to and from the WDC33C93A SCSI controller. 
+This FSM (Finite State Machine) controls the access cycles used to transfer data to and from the WDC33C93A SCSI controller.
 It is responsible for accessing the WDC33C93A registers and for responding to DMA cycles in coordination with the CPU FSM.
 
-### INPUTS:
+### INPUTS
 
 | Signal    | Description                                                                                |
 | --------- | ------------------------------------------------------------------------------------------ |
@@ -20,7 +20,7 @@ It is responsible for accessing the WDC33C93A registers and for responding to DM
 | RDFIFO_o  | Request to Decrement FIFO counter (when this becomes invalid, then the decrement was done) |
 | RW        | Read/Write line from 68030.                                                                |
 
-### OUTPUTS:
+### OUTPUTS
 
 | Signal    | Description                                                                    |
 | --------- | ------------------------------------------------------------------------------ |
@@ -39,15 +39,14 @@ It is responsible for accessing the WDC33C93A registers and for responding to DM
 | S2CPU     | Turn internal data buffers on to route data to be read from SCSI to the CPU    |
 | CPU2S     | Turn internal data buffers on to route data to be written to SCSI from the CPU |
 
-
 #### Schematic
 
 ![image](https://github.com/user-attachments/assets/e7de709c-911e-46a2-8221-991c4fa50190)
 
 #### Timing diagram
 
-```
---                 |<--------- 5 clocks per byte -------- >|
+```console
+--              |<-------- 5 clocks per byte ------- >|
 
 --              S0,7  | S1,8  | S2,9  | S3,10 | S6,13 | S0,7  | S1,8  | S2,9  |
 --                  ___     ___     ___     ___     ___     ___     ___     ___
@@ -100,7 +99,7 @@ stateDiagram-v2
     S2C_5 --> S2C_6
     S2C_6 --> S2C_6 : wait for DSACK
 
-    
+
 
     F2S_1 --> F2S_2
     F2S_2 --> F2S_3
@@ -118,6 +117,7 @@ stateDiagram-v2
     S2F_4 --> end
     end --> IDLE_DMA_RD
 ```
+
 * s0 = IDLE_DMA_RD
 
 * s1 = S2F_1
@@ -140,16 +140,16 @@ stateDiagram-v2
 * s54 = C2S_4
 * s55 = C2S_5
 
-* s60 = S2C_1 
-* s61 = S2C_2 
-* s62 = S2C_3 
-* s63 = S2C_4 
-* s64 = S2C_5 
-* s65 = S2C_6 
-
+* s60 = S2C_1
+* s61 = S2C_2
+* s62 = S2C_3
+* s63 = S2C_4
+* s64 = S2C_5
+* s65 = S2C_6
 
 #### DMA read from SCSI device
-```
+
+```console
 s0: 
     case (CPUREQ DREQ_ FIFOFULL DMADIR RIFIFO_o)
         0 1 ? 1 ? => s0; -- no data to get.
@@ -181,7 +181,7 @@ s6:
 
 #### DMA write to SCSI device
 
-```
+```console
 s7: 
     case (CPUREQ DREQ_ FIFOEMPTY DMADIR RDFIFO_o)
         0 1 ? 0 ? => s7; -- SCSI chip doesn't want data yet.
@@ -208,7 +208,7 @@ s13:
 
 #### CPU access to the SCSI internal registers
 
-```
+```console
 s50:    
     case (RW)
         0 => s51(SCSI_CS WE CPU2S); -- Write to SCSI chip register.
@@ -218,7 +218,7 @@ s50:
 
 #### Write to SCSI chip register
 
-```
+```console
 s51: 
     goto s52(SCSI_CS WE CPU2S); -- Write to SCSI register
 s52: 
@@ -234,7 +234,7 @@ s55:
 
 #### Read from SCSI chip register
 
-```
+```console
 s60: 
     goto s61(SCSI_CS RE S2CPU); -- Read from SCSI register
 s61: 
@@ -249,6 +249,5 @@ s65:
     if NOT DSACK_ then s65(S2CPU) -- Wait for read cycle to finish
     else s0;
 ```
-
 
 # CPU FSM
