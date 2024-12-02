@@ -6,7 +6,7 @@
 
 **Q2: What revision of Ramsey works with the ReSDMAC ?**
 
-**A2:** ReSDMAC can work with either revision of Ramsey, For Ramsey Rev 7 there are no special instructions it is simply PnP. To function correctly with a REV 4 Ramsey, set the transfer mask in HDToolBox to `0x7fffffc` for each partition.
+**A2:** ReSDMAC can work with either revision of Ramsey, For Ramsey Rev 7 there are no special instructions it is simply PnP. To function correctly with a REV 4 Ramsey, set the transfer mask in HDToolBox to `0x7ffffffc` for each partition.
 
 **Q3: What improvements will the ReSDMAC offer over the original SDMAC?**
 
