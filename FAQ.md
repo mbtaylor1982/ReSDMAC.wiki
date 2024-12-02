@@ -40,7 +40,7 @@ ps  = 360 \times \frac{td}{p}
 
 ----------
 
-These propagation delays would  likely vary within the tolerance from chip to chip depending on various variables such as location on the wafer during manufacturing and temperature when operating.
+These propagation delays would likely vary within the tolerance from chip to chip depending on various variables such as location on the wafer during manufacturing, temperature and voltage when operating.
 
 - if we assume that pd = 2ns, then phase shift = 108 degrees.
 - if we assume that pd = 3ns, then phase shift = 162 degrees.
