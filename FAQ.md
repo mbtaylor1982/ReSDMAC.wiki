@@ -48,6 +48,41 @@ These propagation delays would likely vary within the tolerance from chip to chi
 
 it's clear to see the tolerance in the propagation delay can give rise to significant differences in the phase shift for these clk signals. This I believe is likely the cause of the SDMAC lottery with timing.
 
-Also note other custom chips in the A3000 such as Ramsey, Gary and Buster take a CLK90 signal as an input for their phase-shifted clocks. 
+Also note other custom chips in the A3000 such as Ramsey, Gary and Buster take a CLK90 signal as an input for their phase-shifted clocks.
 
 For further reading on what variables could affect timing, there is an interesting article here with lots of detail [Propagation Delay in CMOS Inverters](https://technobyte.org/propagation-delay-cmos-inverters/)
+
+**Q5: Why should I set the transfer mask to `0x7ffffffc` when using a Rev 4 Ramsey?**
+
+**A5:** To answer this first you need to understand that the DMA controller is technically split across the two chips (SDMAC & Ramsey). The spit across the IC's is necessitated by the fact that the DMA controller operates with a 32 bit data and address bus. There are simply not enough pins on the PLCC 84 package to accommodate 64 pins required for buses and the pins for the other control signals.
+
+As Ramsey already had the 32 address pins it was logical to make these bidirectional on Ramsey so they can be used to drive the address bus when the SDMAC is the bus master and performing DMA transfers
+
+ Ramsey contains an `ACR (Address Count Register)` which is loaded with the start address of the DMA transfer. When the `_DMAEN` signal from SDMAC is asserted Ramsey drives the address from the `ACR` on to the address bus. After each DMA transfer cycle completes, Ramsey will automatically increment the `ACR` by the correct amount, it achieves this by monitoring the cycle termination signals.
+
+Now comes the important part :P
+
+- **Rev 4 Ramsey:** The `ACR` can only be preset to an even longword boundary (bits 1 and 0 are always written as 0,0)
+- **Rev 7 Ramsey:** The `ACR` can only be preset to an even word boundary (bit 0 is always written as 0).
+
+The consequences of this are that a rev 4 ramsey can oinly address memory locations ending in 0x0, 0x4, 0x8 or 0xC.
+
+But a Rev 7 Ramsey and address memory locations ending in  0x0, 0x2, 0x4, 0x6, 0x8, 0xA, 0xC and 0xE
+
+Why does this matter? Well, as far as we can tell the `scsi.device` will detect if you are using a rev 4 or 7 Ramsey, if a rev 7 Ramsey is detected the `scsi.device` will assume you have an SDMAC rev 4 installed.
+
+In this scenario the operating system may try to perform DMA transfers to the additional address alignments that the Rev 7 Ramsey is capable of however only the rev 4 SDMAC and the ReSDMAC have the logic to perform such transfers.
+
+what does this mean for compatibility
+
+Compatibility | Ramsey 4 | Ramsey 7
+---------|----------|---------
+ **SDMAC 2** | :white_check_mark: | :x:
+ **SDMAC 4** | :white_check_mark: | :white_check_mark:
+ **ReSDMAC** | :white_check_mark: | :white_check_mark:
+
+ #### *tl-dr*
+
+ So why do I need to set the transfer mask?
+
+ In truth it should not be required, however we do not have the code for the various versions of `scsi.device` to check their behaviour, therefore, setting the transfer mask is a safety precaution to prevent the operating system attempting DMA transfers at alignments not supported by the Rev 4 Ramsey.
