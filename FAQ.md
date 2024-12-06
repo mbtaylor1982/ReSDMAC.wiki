@@ -63,7 +63,7 @@ Now comes the important part :P
 - **Rev 4 Ramsey:** The `ACR` can only be preset to an even longword boundary (bits 1 and 0 are always written as 0,0)
 - **Rev 7 Ramsey:** The `ACR` can only be preset to an even word boundary (bit 0 is always written as 0).
 
-The consequences of this are that a rev 4 ramsey can oinly address memory locations ending in 0x0, 0x4, 0x8 or 0xC.
+The consequences of this are that a Rev 4 ramsey can only address memory locations ending in 0x0, 0x4, 0x8 or 0xC.
 
 But a Rev 7 Ramsey and address memory locations ending in  0x0, 0x2, 0x4, 0x6, 0x8, 0xA, 0xC and 0xE
 
