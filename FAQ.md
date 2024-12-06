@@ -1,20 +1,18 @@
 # FAQ
 
-**Q1: Is this project a reproduction/replacement for SDMAC-02, SDMAC-04, or both?**
+## Q1: Is this project a reproduction/replacement for SDMAC Rev 2, SDMAC Rev 4, or both?
 
-**A1:** The ReSDMAC is based on what I believe are the schematics for the SDMAC-03 with my interpretation of the fixes implemented in SDMAC-04, therefore it will not implement the features of the SDMAC-02, this includes the XT/AT interface, the `WTC` register and terminal count features, also `data acknowledge width register`.
+The ReSDMAC is based on what I believe are the schematics for the SDMAC Rev 3 with my interpretation of the fixes implemented in SDMAC Rev 4, therefore it will not implement the features of the SDMAC Rev 2, this includes the XT/AT interface, the `WTC` and `DAW` registers and also the terminal count features.
 
-**Q2: What revision of Ramsey works with the ReSDMAC ?**
+## Q2: What revision of Ramsey works with the ReSDMAC ?
 
-**A2:** ReSDMAC can work with either revision of Ramsey, For Ramsey Rev 7 there are no special instructions it is simply PnP. To function correctly with a REV 4 Ramsey, set the transfer mask in HDToolBox to `0x7ffffffc` for each partition.
+ReSDMAC can work with either revision of Ramsey, For Ramsey Rev 7 there are no special instructions it is simply PnP. To function correctly with a Rev 4 Ramsey, it is recomended to set the transfer mask in HDToolBox to `0x7ffffffc` for each partition.
 
-**Q3: What improvements will the ReSDMAC offer over the original SDMAC?**
+## Q3: What improvements will the ReSDMAC offer over the original SDMAC?
 
-**A3:** The ReSDMAC aims to improve compatibility with accelerators by providing more consistent signal timing though the use of a PLL for generating the phase shifted clk signals. Timing often appears to be an issue with the original SDMAC chips.
+The ReSDMAC aims to improve compatibility with accelerators by providing more consistent signal timing though the use of a PLL for generating the phase shifted clk signals. Timing often appears to be an issue with the original SDMAC chips.
 
-**Q4: Can you provide details about the SDMAC timing issues?**
-
-**A4:**
+## Q4: Can you provide details about the SDMAC timing issues?
 
 > [!NOTE]
 > *The following is all speculation; however, it is based on my observations of the SDMAC internal circuitry.*
@@ -52,9 +50,9 @@ Also note other custom chips in the A3000 such as Ramsey, Gary and Buster take a
 
 For further reading on what variables could affect timing, there is an interesting article here with lots of detail [Propagation Delay in CMOS Inverters](https://technobyte.org/propagation-delay-cmos-inverters/)
 
-**Q5: Why should I set the transfer mask to `0x7ffffffc` when using a Rev 4 Ramsey?**
+## Q5: Why should I set the transfer mask to `0x7ffffffc` when using a Rev 4 Ramsey?
 
-**A5:** To answer this first you need to understand that the DMA controller is technically split across the two chips (SDMAC & Ramsey). The spit across the IC's is necessitated by the fact that the DMA controller operates with a 32 bit data and address bus. There are simply not enough pins on the PLCC 84 package to accommodate 64 pins required for buses and the pins for the other control signals.
+To answer this first you need to understand that the DMA controller is technically split across the two chips (SDMAC & Ramsey). The spit across the IC's is necessitated by the fact that the DMA controller operates with a 32 bit data and address bus. There are simply not enough pins on the PLCC 84 package to accommodate 64 pins required for buses and the pins for the other control signals.
 
 As Ramsey already had the 32 address pins it was logical to make these bidirectional on Ramsey so they can be used to drive the address bus when the SDMAC is the bus master and performing DMA transfers
 
@@ -69,9 +67,9 @@ The consequences of this are that a rev 4 ramsey can oinly address memory locati
 
 But a Rev 7 Ramsey and address memory locations ending in  0x0, 0x2, 0x4, 0x6, 0x8, 0xA, 0xC and 0xE
 
-Why does this matter? Well, as far as we can tell the `scsi.device` will detect if you are using a rev 4 or 7 Ramsey, if a rev 7 Ramsey is detected the `scsi.device` will assume you have an SDMAC rev 4 installed.
+Why does this matter? Well, as far as we can tell the `scsi.device` will detect if you are using a Rev 4 or 7 Ramsey, if a Rev 7 Ramsey is detected the `scsi.device` will assume you have an SDMAC Rev 4 installed.
 
-In this scenario the operating system may try to perform DMA transfers to the additional address alignments that the Rev 7 Ramsey is capable of however only the rev 4 SDMAC and the ReSDMAC have the logic to perform such transfers.
+In this scenario the operating system may try to perform DMA transfers to the additional address alignments that the Rev 7 Ramsey is capable of however only the Rev 4 SDMAC and the ReSDMAC have the logic to perform such transfers.
 
 what does this mean for compatibility
 
@@ -81,7 +79,7 @@ Compatibility | Ramsey 4 | Ramsey 7
  **SDMAC 4** | :white_check_mark: | :white_check_mark:
  **ReSDMAC** | :white_check_mark: | :white_check_mark:
 
- #### *tl-dr*
+ ### tl-dr
 
  So why do I need to set the transfer mask?
 
