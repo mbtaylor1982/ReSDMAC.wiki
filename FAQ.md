@@ -67,20 +67,20 @@ The consequences of this are that a rev 4 ramsey can oinly address memory locati
 
 But a Rev 7 Ramsey and address memory locations ending in  0x0, 0x2, 0x4, 0x6, 0x8, 0xA, 0xC and 0xE
 
-Why does this matter? Well, as far as we can tell the `scsi.device` will detect if you are using a Rev 4 or 7 Ramsey, if a Rev 7 Ramsey is detected the `scsi.device` will assume you have an SDMAC Rev 4 installed.
+Why does this matter? Well, as far as we can tell the `scsi.device` will detect if you are using a Rev 2 or 4 SDMAC, if a Rev 4 SDMAC is detected the `scsi.device` will assume you have a Rev 7 Ramsey installed.
 
-In this scenario the operating system may try to perform DMA transfers to the additional address alignments that the Rev 7 Ramsey is capable of however only the Rev 4 SDMAC and the ReSDMAC have the logic to perform such transfers.
+In this scenario the operating system may try to perform DMA transfers to the additional address alignments that the Rev 7 Ramsey is capable of however the system may well be fitted with a Rev 4 Ramsey as there is no check to see which revision of Ramsey is present.
 
 what does this mean for compatibility
 
 Compatibility | Ramsey 4 | Ramsey 7
 ---------|----------|---------
- **SDMAC 2** | :white_check_mark: | :x:
- **SDMAC 4** | :white_check_mark: | :white_check_mark:
- **ReSDMAC** | :white_check_mark: | :white_check_mark:
+ **SDMAC 2** | :white_check_mark: | :white_check_mark:
+ **SDMAC 4** | :x: except when setting the transfer mask | :white_check_mark:
+ **ReSDMAC** | :x: except when setting the transfer mask | :white_check_mark:
 
- ### tl-dr
+### tl-dr
 
- So why do I need to set the transfer mask?
+So why do I need to set the transfer mask?
 
- In truth it should not be required, however we do not have the code for the various versions of `scsi.device` to check their behaviour, therefore, setting the transfer mask is a safety precaution to prevent the operating system attempting DMA transfers at alignments not supported by the Rev 4 Ramsey.
+Setting the mask tells the `scsi.device` to restrict DMA transfers to longword aligned transfers that both revisions of Ramsey can support.
