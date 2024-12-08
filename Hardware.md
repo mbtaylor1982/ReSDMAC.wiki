@@ -24,7 +24,7 @@
 
 ## Ordering PCBs
 
-The gerbers for ordering PCBs can be found in the `Manufacturers` folder within `Kicad_Outputs_vx.x.zip` in the [lastest release](https://github.com/mbtaylor1982/ReSDMAC/releases/lastest)
+The gerbers for ordering PCBs can be found in the `Manufacturers` folder within `Kicad_Outputs_vx.x.zip` in the [lastest release](https://github.com/mbtaylor1982/ReSDMAC/releases/latest)
 
 ### Layer Sequence
 
