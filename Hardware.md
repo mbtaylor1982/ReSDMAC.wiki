@@ -46,4 +46,4 @@ The gerbers for ordering PCBs can be found in the `Manufacturers` folder within 
 3. Set `PCBA Qty` to match the previous step.
 4. click next
 5. Upload the [BOM file](https://github.com/mbtaylor1982/ReSDMAC/wiki/bom_JLC.csv)
-6. Upload the [posistions cpl file](https://github.com/mbtaylor1982/ReSDMAC/wiki/posistions_JLC.csv)
+6. Upload the [posistions cpl file](https://github.com/mbtaylor1982/ReSDMAC/wiki/positions_JLC.csv)
