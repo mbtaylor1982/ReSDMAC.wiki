@@ -5,22 +5,19 @@
 > [!NOTE]
 > You need to choose between a [DIY PLCC plug (U8)](https://github.com/jbilander/PLCC-84-plug) or Winslow plug (U7) before ordering parts.
 
-| Reference    | Name/Value                                | Package                         | LCSC Part Num                                                           | Qty | Notes                                                                                                                                             |
-|--------------|-------------------------------------------|---------------------------------|-------------------------------------------------------------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| U1           | 10M04SCU169C8G                            | BGA-169 11.0x11.0mm_Layout13x13 | [C1521951](https://jlcpcb.com/partdetail/C1521951) | 1   | FPGA Intel MAX 10 [10M04SCU169C8G](https://www.mouser.com/ProductDetail/989-10M04SCU169C8G)                                                       |
-| U2           | LM1117-3.3                                | SOT-223                         | [C126027](https://jlcpcb.com/partdetail/C126027)   | 1   | Low-Dropout Linear Regulator 3.3 Volt                                                                                                             |
-| U3-U6        | SN74CBTD16210                             | TSSOP-48 6.1x12.5mm_P0.5mm      | [C2674762](https://jlcpcb.com/partdetail/C2674762) | 4   | 20-BIT FET Bus switch with level shifting, high-speed TTL-compatible. [74CBTD16210DGGR](https://www.mouser.com/ProductDetail/595-74CBTD16210DGGR) |
-| U7           | Winslow PLCC-84 Plug                      | W9328                           |                                                                         | 1   | ZC160 with 7.2mm pins or ZC160 with 9.3mm pins [W9328](https://www.winslowadaptics.com/app/uploads/2019/03/PLCC-Plug-Range-Datasheet.pdf)         |
-| U8           | PLCC-84_TH_pin_holes                      | TH_plug_pins                    |                                                                         | 1   | Pins that could be used with the DIY-plug rev1d PCBs for manual fitting, L8.7mm [Aliexpress](https://www.aliexpress.com/item/32893608810.html)    |
-| RN1-RN2      | CAY16-103J4LF RES ARRAY 4 Resistors 10k Ω | 1206                            | [C784821](https://jlcpcb.com/partdetail/C784821)   | 2   | [CAY16-103J4LF](https://www.mouser.com/ProductDetail/652-CAY16-103J4LF)                                                                           |
-| C1-C3        | Capacitor 10uF                            | 1206                            | [C13585](https://jlcpcb.com/partdetail/C13585)     | 3   |                                                                                                                                                   |
-| C4,C5,C8,C11 | Capacitor 1uF                             | 0805                            | [C28323](https://jlcpcb.com/partdetail/C28323)     | 4   |                                                                                                                                                   |
-| C6,C7,C9,C10 | Capacitor 0.1uF  = 100nF                  | 0805                            | [C49678](https://jlcpcb.com/partdetail/C49678)     | 4   |                                                                                                                                                   |
-| C12-C19      | Capacitor 0.01uF = 10nF                   | 0603                            | [C57112](https://jlcpcb.com/partdetail/C57112)     | 8   |                                                                                                                                                   |
-| C20          | Capacitor 0.1uF  = 100nF                  | 0603                            | [C14663](https://jlcpcb.com/partdetail/C14663)     | 1   |                                                                                                                                                   |
-| C21-C24      | Capacitor 0.01uF = 10nF                   | 0603                            | [C57112](https://jlcpcb.com/partdetail/C57112)     | 4   |                                                                                                                                                   |
-
-
+| Reference        | Name/Value                                | Package                         | LCSC Part Num                                      | Qty | Notes                                                                                                                                             |
+|------------------|-------------------------------------------|---------------------------------|----------------------------------------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| U1               | 10M04SCU169C8G                            | BGA-169 11.0x11.0mm_Layout13x13 | [C1521951](https://jlcpcb.com/partdetail/C1521951) | 1   | FPGA Intel MAX 10 [10M04SCU169C8G](https://www.mouser.com/ProductDetail/989-10M04SCU169C8G)                                                       |
+| U2               | LM1117-3.3                                | SOT-223                         | [C126027](https://jlcpcb.com/partdetail/C126027)   | 1   | Low-Dropout Linear Regulator 3.3 Volt                                                                                                             |
+| U3-U6            | SN74CBTD16210                             | TSSOP-48 6.1x12.5mm_P0.5mm      | [C2674762](https://jlcpcb.com/partdetail/C2674762) | 4   | 20-BIT FET Bus switch with level shifting, high-speed TTL-compatible. [74CBTD16210DGGR](https://www.mouser.com/ProductDetail/595-74CBTD16210DGGR) |
+| U7               | Winslow PLCC-84 Plug                      | W9328                           |                                                    | 1   | ZC160 with 7.2mm pins or ZC160 with 9.3mm pins [W9328](https://www.winslowadaptics.com/app/uploads/2019/03/PLCC-Plug-Range-Datasheet.pdf)         |
+| U8               | PLCC-84_TH_pin_holes                      | TH_plug_pins                    |                                                    | 1   | Pins that could be used with the DIY-plug rev1d PCBs for manual fitting, L8.7mm [Aliexpress](https://www.aliexpress.com/item/32893608810.html)    |
+| RN1-RN2          | CAY16-103J4LF RES ARRAY 4 Resistors 10k Ω | 1206                            | [C784821](https://jlcpcb.com/partdetail/C784821)   | 2   | [CAY16-103J4LF](https://www.mouser.com/ProductDetail/652-CAY16-103J4LF)                                                                           |
+| C1-C3            | Capacitor 10uF                            | 1206                            | [C13585](https://jlcpcb.com/partdetail/C13585)     | 3   |                                                                                                                                                   |
+| C4,C5,C8,C11     | Capacitor 1uF                             | 0805                            | [C28323](https://jlcpcb.com/partdetail/C28323)     | 4   |                                                                                                                                                   |
+| C6,C7,C9,C10     | Capacitor 0.1uF  = 100nF                  | 0805                            | [C49678](https://jlcpcb.com/partdetail/C49678)     | 4   |                                                                                                                                                   |
+| C12-C19, C21-C24 | Capacitor 0.01uF = 10nF                   | 0603                            | [C57112](https://jlcpcb.com/partdetail/C57112)     | 12  |                                                                                                                                                   |
+| C20              | Capacitor 0.1uF  = 100nF                  | 0603                            | [C14663](https://jlcpcb.com/partdetail/C14663)     | 1   |                                                                                                                                                   |
 
 ## Ordering PCBs
 
@@ -28,10 +25,10 @@ The gerbers for ordering PCBs can be found in the `Manufacturers` folder within 
 
 ### Layer Sequence
 
- - L1(Top layer):    F_Cu.gbr
- - L2(Inner layer1): GND_Cu.gbr
- - L3(Inner layer2): VCC_Cu.gbr
- - L4(Bottom layer): B_Cu.gbr
+- L1(Top layer):    F_Cu.gbr
+- L2(Inner layer1): GND_Cu.gbr
+- L3(Inner layer2): VCC_Cu.gbr
+- L4(Bottom layer): B_Cu.gbr
 
 #### JLC PCB
 
