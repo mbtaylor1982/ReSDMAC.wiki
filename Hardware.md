@@ -1,4 +1,5 @@
 # Rev. 1A
+ [:desktop_computer: Clik Here for the Interactive BOM](https://github.com/mbtaylor1982/ReSDMAC/wiki/ReSDMAC-ibom.html)
 
 ## Bill Of Materials (BOM)
 
