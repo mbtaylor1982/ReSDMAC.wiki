@@ -1,7 +1,10 @@
 # Rev. 1A
- [:desktop_computer: Clik Here for the Interactive BOM](https://github.com/mbtaylor1982/ReSDMAC/wiki/ReSDMAC-ibom.html)
+> [!warning]
+> Please note this project requires BGA soldering, unless you have the appropriate equipment and experience we highly recommend you have the PCBs populated & assembled by your preferred vendor.
 
 ## Bill Of Materials (BOM)
+
+ [:desktop_computer: Clik Here for the Interactive BOM](https://github.com/mbtaylor1982/ReSDMAC/wiki/ReSDMAC-ibom.html)
 
 > [!NOTE]
 > You need to choose between a [DIY PLCC plug (U8)](https://github.com/jbilander/PLCC-84-plug) or Winslow plug (U7) before ordering parts.
