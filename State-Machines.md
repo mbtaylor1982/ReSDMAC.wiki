@@ -251,3 +251,83 @@ s65:
 ```
 
 # CPU FSM
+# CPU_SM and CPU_SM_INTERNALS FSM Description
+
+## Overview
+The `CPU_SM.v` and `CPU_SM_INTERNALS.v` files implement a finite state machine (FSM) for managing Direct Memory Access (DMA) operations between a CPU and a FIFO buffer. The FSM handles:
+- DMA reads from the FIFO to the CPU.
+- DMA writes from the CPU to the FIFO.
+- Special cases like flushing the FIFO or handling unaligned data transfers.
+- Coordination of control signals for the CPU, FIFO, and DMA operations.
+
+---
+
+## Key Components
+
+### Inputs
+- **Clock Signals**: `CLK`, `CLK45`, `CLK90`, `CLK135` (phase-shifted versions of the main clock).
+- **Control Signals**: `DMAENA` (DMA enable), `DMADIR` (DMA direction), `FLUSHFIFO` (flush FIFO), `FIFOEMPTY`, `FIFOFULL`.
+- **Handshake Signals**: `DSACK0_`, `DSACK1_`, `STERM_`, `DREQ_` (data request).
+- **Reset**: `nRESET`.
+
+### Outputs
+- **Control Outputs**: `BREQ` (bus request), `BGACK` (bus grant acknowledge), `PAS` (pre-address strobe), `PDS` (pre-data strobe), `F2CPUH`, `F2CPUL` (FIFO to CPU data signals), `PLHW`, `PLLW` (latch signals).
+- **FIFO Management**: `INCFIFO`, `DECFIFO`, `STOPFLUSH`.
+
+---
+
+## FSM States
+
+The FSM is implemented in `CPU_SM_INTERNALS.v` using a `case` statement with 27 defined states. Key states include:
+
+### DMA Read from FIFO to CPU
+- **`s0`**: Idle state. Waits for `DMAENA` to be asserted and checks FIFO status.
+- **`s1`**: Requests the bus (`BREQ`) and waits for a grant (`nBGRANT`).
+- **`s2`**: Starts a CPU cycle to write an aligned longword from the FIFO to the CPU.
+- **`s3`**: Handles the first cycle of a CPU access. If the cycle is not terminated (`nSTERM`), it transitions to `s4`.
+- **`s4`**: Waits for the cycle to end. If terminated, decrements the FIFO pointer (`DECFIFO`).
+
+### DMA Write from CPU to FIFO
+- **`s20`**: Idle state for write mode. Waits for `DMAENA` and checks FIFO status.
+- **`s21`**: Requests the bus and waits for a grant.
+- **`s22`**: Starts a CPU cycle to read an aligned longword from the CPU to the FIFO.
+- **`s23`**: Handles the first cycle of a CPU access. If the cycle is not terminated, it transitions to `s24`.
+- **`s24`**: Waits for the cycle to end. If terminated, increments the FIFO pointer (`INCFIFO`).
+
+### Special Cases
+- **`s6` to `s8`**: Handle unaligned data transfers (e.g., 16-bit oddword writes).
+- **`s10` to `s12`**: Handle flushing the FIFO during a DMA read.
+- **`s15`**: Checks if there is more data to process. If not, transitions to `letgo`.
+- **`letgo`**: Returns to the idle state (`s0`).
+
+---
+
+## Signal Coordination
+
+The FSM coordinates several signals to manage the DMA process:
+- **Bus Request and Grant**: `BREQ` is asserted to request the bus, and `BGACK` acknowledges the grant.
+- **FIFO Management**: `INCFIFO` and `DECFIFO` increment or decrement the FIFO pointer based on the direction of the DMA.
+- **Data Latching**: `PLHW` and `PLLW` latch high and low words during data transfers.
+- **Cycle Termination**: Handshake signals like `DSACK` and `STERM` determine when a cycle is complete.
+
+---
+
+## Integration with `CPU_SM.v`
+
+The module `CPU_SM.v` instantiates the FSM from `CPU_SM_INTERNALS.v` and provides:
+- Clock synchronization for inputs and outputs.
+- Reset handling.
+- Signal mapping between external inputs/outputs and the FSM.
+
+---
+
+## Summary of Operation
+
+1. **Idle State**: The FSM starts in an idle state (`s0` or `s20`) and waits for `DMAENA` to be asserted.
+2. **Bus Request**: The FSM asserts `BREQ` and waits for `BGACK` to gain control of the bus.
+3. **Data Transfer**: Depending on the direction (`DMADIR`), the FSM either reads from the FIFO to the CPU or writes from the CPU to the FIFO.
+4. **Cycle Management**: The FSM uses handshake signals (`DSACK`, `STERM`) to manage cycle termination and transitions between states.
+5. **Special Cases**: Handles unaligned transfers, flushing the FIFO, and other edge cases.
+6. **Completion**: Once all data is processed, the FSM transitions back to the idle state.
+
+This FSM ensures efficient and synchronized DMA operations between the CPU and FIFO while handling various edge cases.
