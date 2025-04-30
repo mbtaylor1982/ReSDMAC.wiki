@@ -251,7 +251,6 @@ s65:
 ```
 
 # CPU FSM
-# CPU_SM and CPU_SM_INTERNALS FSM Description
 
 ## Overview
 The `CPU_SM.v` and `CPU_SM_INTERNALS.v` files implement a finite state machine (FSM) for managing Direct Memory Access (DMA) operations between a CPU and a FIFO buffer. The FSM handles:
@@ -331,3 +330,113 @@ The module `CPU_SM.v` instantiates the FSM from `CPU_SM_INTERNALS.v` and provide
 6. **Completion**: Once all data is processed, the FSM transitions back to the idle state.
 
 This FSM ensures efficient and synchronized DMA operations between the CPU and FIFO while handling various edge cases.
+
+## State Diagram
+```mermaid
+---
+title: CPU FSM
+---
+stateDiagram-v2
+    [*] --> s0
+
+    %% DMA Read from FIFO to CPU
+    s0: Idle
+    s0 --> s0: DMAENA=0 or FIFOFULL=0
+    s0 --> s1: DMAENA=1 and FIFOFULL=1 and DMADIR=0
+    s0 --> s20: DMAENA=1 and FIFOFULL=1 and DMADIR=1
+
+    s1: Wait for Bus Grant
+    s1 --> s1: nBGRANT=1 or CYCLEDONE=0
+    s1 --> s2: CYCLEDONE=1 and A1=0
+    s1 --> s6: CYCLEDONE=1 and A1=1
+    s1 --> s10: CYCLEDONE=1 and LASTWORD=1
+
+    s2: Start CPU Cycle (Aligned Longword)
+    s2 --> s3
+
+    s3: First Cycle of CPU Access
+    s3 --> s4: nSTERM=1
+    s3 --> s15: nSTERM=0
+
+    s4: Wait for Cycle Termination
+    s4 --> s15: DSACK=1 or nSTERM=0
+    s4 --> s6: DSACK=0 and nDSACK1=1 and nDSACK0=1
+
+    s6: Write 16-bit Oddword
+    s6 --> s7
+
+    s7: First Cycle of CPU Access (Unaligned)
+    s7 --> s8: nSTERM=1
+    s7 --> s15: nSTERM=0
+
+    s8: Wait for Cycle Termination (Unaligned)
+    s8 --> s15: DSACK=1 or nSTERM=0
+
+    s10: Write Last Byte/Word
+    s10 --> s11
+
+    s11: First Cycle of CPU Access (Last Byte/Word)
+    s11 --> s12: nSTERM=1
+    s11 --> s15: nSTERM=0
+
+    s12: Wait for Cycle Termination (Last Byte/Word)
+    s12 --> s15: DSACK=1 or nSTERM=0
+
+    s15: Check for More Data
+    s15 --> letgo: FIFOEMPTY=1
+    s15 --> s3: FIFOEMPTY=0
+
+    letgo: Return to Idle
+    letgo --> s0
+
+    %% DMA Write from CPU to FIFO
+    s20: Idle (Write Mode)
+    s20 --> s21: DMAENA=1 and DMADIR=1 and FIFOEMPTY=1 and nDREQ=0
+    s20 --> s0: DMAENA=1 and DMADIR=0
+
+    s21: Wait for Bus Grant (Write Mode)
+    s21 --> s21: nBGRANT=1 or CYCLEDONE=0
+    s21 --> s22: CYCLEDONE=1 and A1=0
+    s21 --> s30: CYCLEDONE=1 and A1=1
+
+    s22: Start CPU Cycle (Aligned Longword)
+    s22 --> s23
+
+    s23: First Cycle of CPU Access (Write Mode)
+    s23 --> s24: nSTERM=1
+    s23 --> s35: nSTERM=0
+
+    s24: Wait for Cycle Termination (Write Mode)
+    s24 --> s35: DSACK=1 or nSTERM=0
+    s24 --> s26: DSACK=0 and nDSACK1=1 and nDSACK0=1
+
+    s26: Read 16-bit Oddword
+    s26 --> s27
+
+    s27: First Cycle of CPU Access (Unaligned Write)
+    s27 --> s28
+
+    s28: Wait for Cycle Termination (Unaligned Write)
+    s28 --> s35: DSACK=1
+
+    s30: First Oddword Access
+    s30 --> s31
+
+    s31: First Cycle of CPU Access (First Oddword)
+    s31 --> s32: nSTERM=1
+    s31 --> s35: nSTERM=0
+
+    s32: Wait for Cycle Termination (First Oddword)
+    s32 --> s35: DSACK=1 or nSTERM=0
+    s32 --> s33: DSACK=0 and nDSACK1=1 and nDSACK0=1
+
+    s33: Bridge Data
+    s33 --> s34
+
+    s34: Complete Bridging
+    s34 --> s35
+
+    s35: Check FIFO Full
+    s35 --> letgo: FIFOFULL=1
+    s35 --> s23: FIFOFULL=0
+```
