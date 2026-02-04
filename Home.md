@@ -16,11 +16,15 @@ Need I say more.
 
 ## [FAQ](https://github.com/mbtaylor1982/ReSDMAC/wiki/FAQ)
 
-frequenty asked questions
+Frequently asked questions
+
+## [Troubleshooting](https://github.com/mbtaylor1982/ReSDMAC/wiki/Troubleshooting)
+
+Common issues and solutions for building, programming, and using the ReSDMAC.
 
 ## [State Machines](https://github.com/mbtaylor1982/ReSDMAC/wiki/State-Machines)
 
-Deatils of the state machines within the SDMAC.
+Details of the state machines within the SDMAC.
 
 ## [Development Environment](https://github.com/mbtaylor1982/ReSDMAC/wiki/DevelopmentEnvironment)
 

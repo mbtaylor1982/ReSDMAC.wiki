@@ -1,8 +1,64 @@
 # FAQ
 
-## Q1: Is this project a reproduction/replacement for SDMAC Rev 2, SDMAC Rev 4, or both?
+## Q1: Is this project a reproduction or replacement for SDMAC Rev 2, Rev 3, or Rev 4?
 
-The ReSDMAC is based on what I believe are the schematics for the SDMAC Rev 3 with my interpretation of the fixes implemented in SDMAC Rev 4, therefore it will not implement the features of the SDMAC Rev 2, this includes the XT/AT interface, the `WTC` and `DAW` registers and also the terminal count features.
+ReSDMAC is based primarily on the **SDMAC schematics labelled “Rev C”**, which represent the most complete surviving internal design documentation for the Super-DMA Controller.
+
+### About SDMAC revisions
+
+Official Commodore documentation does **not clearly define a distinct “Rev 3” SDMAC**. In practice, SDMAC revisions are discussed in terms of early silicon (e.g. Rev 2) and later production behaviour (Rev 4).
+
+The **Rev C schematics**:
+
+* Were **not widely circulated** and, until relatively recently, were **not publicly available**
+* Contain several known schematic errors and omissions
+* Appear to incorporate fixes beyond early SDMAC silicon
+* Are generally regarded as being **functionally equivalent to, or representative of, SDMAC Rev 4 behaviour**
+
+For these reasons, ReSDMAC should be considered **Rev 4-compatible**, rather than a literal reproduction of a formally documented intermediate ASIC revision.
+
+### Revision compatibility summary
+
+* SDMAC Rev 2 (XT/AT support, legacy terminal count): **Not implemented**
+* SDMAC Rev C schematics: **Primary design reference**
+* SDMAC Rev 4 behaviour: **Target compatibility**
+
+ReSDMAC aims to reproduce the *intended final behaviour* of SDMAC as deployed in the Amiga 3000 family, rather than strictly mirroring any single undocumented intermediate revision.
+
+---
+
+### DSP register support (Rev 4 behaviour)
+
+The **Rev C schematics do not document any DSP-related registers**. However, later SDMAC silicon clearly exposes DSP status information that some software and diagnostic tools expect to be readable.
+
+To address this, ReSDMAC implements **basic DSP status register support** based on:
+
+* observed behaviour on **A3000+ systems**
+* **AA3000** hardware documentation
+* expectations of **software and diagnostics** that query SDMAC/DSP status
+
+This allows DSP presence and status to be detected correctly.
+DSP status register functionality has been **confirmed working on the AA3000+**.
+
+---
+
+### Known schematic error: DMADIR polarity
+
+One known error in the Rev C schematics concerns the **`DMADIR` flag polarity**, which is shown inverted relative to actual hardware behaviour.
+
+This discrepancy is corroborated by **Greg Berlin**, the original SDMAC designer, in a recorded interview where he explicitly notes the inversion error in the documentation:
+
+* Interview reference (timestamped):
+  [https://youtu.be/vvTOFYykBTQ?si=T_GIcIYDPFHGtTF0&t=2813](https://youtu.be/vvTOFYykBTQ?si=T_GIcIYDPFHGtTF0&t=2813)
+
+ReSDMAC corrects this error to match **real SDMAC silicon behaviour**, rather than the schematic representation.
+
+The correction is documented in the following commit:
+
+* DMADIR polarity fix:
+  [https://github.com/mbtaylor1982/ReSDMAC/commit/b0c5e0a2bfa6b64f0dcd6e1191dd663e973540dc](https://github.com/mbtaylor1982/ReSDMAC/commit/b0c5e0a2bfa6b64f0dcd6e1191dd663e973540dc)
+
+---
 
 ## Q2: What revision of Ramsey works with the ReSDMAC ?
 
@@ -17,38 +73,99 @@ The ReSDMAC aims to improve compatibility with accelerators by providing more co
 > [!NOTE]
 > *The following is all speculation; however, it is based on my observations of the SDMAC internal circuitry.*
 
-Inside the SDMAC phase-shifted versions of the 25Mhz system clock are produced by chaining together up to six inverters as shown below.
+The SDMAC timing issues stem from the way the original Super-DMAC was implemented as a late-1980s custom gate array, and from the assumptions made about signal timing, clocking, and interaction with other system components such as the CPU, accelerators, and the Ramsey memory controller.
 
-![image](https://github.com/user-attachments/assets/b833069f-c274-4bdc-b6ed-b4a3d32578d3)
+These issues do **not** usually indicate a faulty chip; rather, they are the result of design trade-offs that lead to **variation between individual SDMAC devices**.
 
-The phase shift in degrees can be calculated using the following formula:
+---
 
-----------
+### Asynchronous signal handling
 
-```math
-\begin{equation}
-ps  = 360 \times \frac{td}{p}
-\end{equation}
-```
+SDMAC interfaces with several signals that are **not synchronous** to its internal clock, including:
 
-- $p = 40ns$ = *Time period of clk signal @ 25Mhz.*
-- $td = n \times pd$ = *Signal delay time.*
-- $n = 6$ = *Number of inverters in the chain.*
-- $pd = 3ns ± 1ns$ = *Typical propagation delay for similar 2 micron cmos gate arrays of the era*
+* DMA request (`DREQ_`) from the WD33C93A SCSI controller
+* CPU arbitration signals (`BREQ`, `BGACK`, `BGRANT_`)
+* Various CPU and system request/status lines
 
-----------
+In the original design, many of these signals are sampled using **single flip-flops**, rather than multi-stage synchronisers.
 
-These propagation delays would likely vary within the tolerance from chip to chip depending on various variables such as location on the wafer during manufacturing, temperature and voltage when operating.
+Sampling asynchronous signals with a single flip-flop introduces a risk of **metastability**, where the output may resolve late or unpredictably. While metastability does not usually cause outright failure, it can shift internal timing by fractions of a clock cycle, affecting when SDMAC responds to requests.
 
-- if we assume that pd = 2ns, then phase shift = 108 degrees.
-- if we assume that pd = 3ns, then phase shift = 162 degrees.
-- if we assume that pd = 4ns, then phase shift = 216 degrees.
+---
 
-it's clear to see the tolerance in the propagation delay can give rise to significant differences in the phase shift for these clk signals. This I believe is likely the cause of the SDMAC lottery with timing.
+### Clock phasing and inverter-derived clocks
 
-Also note other custom chips in the A3000 such as Ramsey, Gary and Buster take a CLK90 signal as an input for their phase-shifted clocks.
+Rather than using a single clean clock, SDMAC internally derives multiple clock phases (e.g. `BBCLK`, `nCLK`) by passing the main clock through **chains of inverters**.
 
-For further reading on what variables could affect timing, there is an interesting article here with lots of detail [Propagation Delay in CMOS Inverters](https://technobyte.org/propagation-delay-cmos-inverters/)
+This technique:
+
+* introduces small but intentional propagation delays
+* spaces internal events apart to reduce the impact of metastability
+* relies on **physical gate delays**, not explicit timing guarantees
+
+Because these delays depend on silicon process variation, temperature, voltage, and exact layout, **different SDMAC chips exhibit slightly different internal timing behaviour**.
+
+---
+
+### Impact on CPU accelerator compatibility
+
+CPU accelerator cards often operate close to the limits of the Amiga bus timing specification. They may:
+
+* assert or sample arbitration and handshake signals earlier or later than expected
+* reduce internal wait states
+* assume tighter setup/hold margins than Commodore’s original designs
+
+Small timing variations inside SDMAC—especially in arbitration response, DMA grant timing, or handshake recognition—can therefore lead to:
+
+* intermittent lockups
+* DMA not starting or completing correctly
+* systems that work with some SDMAC chips but not others
+
+This explains why certain accelerator combinations are reported to be “picky” about which SDMAC revision or even which individual chip is installed.
+
+---
+
+### Interaction with Ramsey
+
+SDMAC and Ramsey together form the DMA engine that drives addresses onto the CPU address bus.
+
+Their interaction depends on:
+
+* precise sequencing of address presentation
+* alignment assumptions in Ramsey’s Address Count Register (ACR)
+* correct interpretation of DMA direction and transfer size
+
+Timing variation in SDMAC can affect when address updates occur relative to Ramsey’s internal state, particularly on later Ramsey revisions that assume stricter longword alignment and tighter timing windows.
+
+As a result:
+
+* some SDMAC/Ramsey combinations are more tolerant than others
+* certain system configurations require software workarounds (such as restricting DMA alignment)
+* behaviour can vary subtly between machines even with identical board revisions
+
+---
+
+### Why this varies between chips
+
+The key reasons SDMAC timing behaviour varies are:
+
+* reliance on **single-flip-flop sampling of asynchronous signals**
+* use of **inverter-derived clock phasing**
+* lack of explicit metastability resolution
+* sensitivity to **process, voltage, and temperature variation**
+
+These were reasonable design choices at the time, but they inevitably lead to **non-uniform behaviour across production silicon**.
+
+---
+
+### In summary
+
+* SDMAC timing issues arise from how asynchronous signals and clock phasing were handled in the original gate-array design
+* Small internal timing differences exist between individual SDMAC chips
+* These differences affect compatibility with CPU accelerators and certain Ramsey revisions
+* The behaviour observed in the field is a consequence of design trade-offs, not defective hardware
+
+---
 
 ## Q5: Why should I set the transfer mask to `0x7ffffffc` when using a Rev 4 Ramsey?
 
@@ -73,14 +190,27 @@ In this scenario the operating system may try to perform DMA transfers to the ad
 
 what does this mean for compatibility
 
-Compatibility | Ramsey 4 | Ramsey 7
----------|----------|---------
- **SDMAC 2** | :white_check_mark: | :white_check_mark:
- **SDMAC 4** | :x: except when setting the transfer mask | :white_check_mark:
- **ReSDMAC** | :x: except when setting the transfer mask | :white_check_mark:
+| Compatibility | Ramsey 4 | Ramsey 7 |
+| --- | --- | --- |
+| **SDMAC 2** | :white_check_mark: | :white_check_mark: |
+| **SDMAC 4** | :x: except when setting the transfer mask | :white_check_mark: |
+| **ReSDMAC** | :x: except when setting the transfer mask | :white_check_mark: |
 
 ### tl-dr
 
 So why do I need to set the transfer mask?
 
 Setting the mask tells the `scsi.device` to restrict DMA transfers to longword aligned transfers that both revisions of Ramsey can support.
+
+## Q6: What skill level is required to build this?
+
+- **Using JLCPCB assembly**: Beginner-friendly. You only need to solder the PLCC plug (through-hole).
+- **Full manual assembly**: Advanced. Requires BGA soldering experience for the FPGA.
+- **Programming**: Beginner-friendly. Just requires installing Quartus Programmer and following the guide.
+
+## Q7: Where can I get help or ask questions?
+
+- **Discord**: Join the community Discord server (link in the main repository README)
+- **GitHub Issues**: For bug reports or technical issues
+- **GitHub Discussions**: For general questions and community support
+- See also the [Troubleshooting](https://github.com/mbtaylor1982/ReSDMAC/wiki/Troubleshooting) page for common issues

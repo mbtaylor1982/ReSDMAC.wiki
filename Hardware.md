@@ -1,10 +1,11 @@
 # Rev. 1A
+
 > [!warning]
 > Please note this project requires BGA soldering, unless you have the appropriate equipment and experience we highly recommend you have the PCBs populated & assembled by your preferred vendor.
 
-## Bill Of Materials (BOM)
+[:desktop_computer: Click Here for the Interactive BOM](https://github.com/mbtaylor1982/ReSDMAC/wiki/ReSDMAC-ibom.html)
 
- [:desktop_computer: Clik Here for the Interactive BOM](https://github.com/mbtaylor1982/ReSDMAC/wiki/ReSDMAC-ibom.html)
+## Bill Of Materials (BOM)
 
 > [!NOTE]
 > You need to choose between a [DIY PLCC plug (U8)](https://github.com/jbilander/PLCC-84-plug) or Winslow plug (U7) before ordering parts.
@@ -25,7 +26,7 @@
 
 ## Ordering PCBs
 
-The gerbers for ordering PCBs can be found in the `Manufacturers` folder within `Kicad_Outputs_vx.x.zip` in the [lastest release](https://github.com/mbtaylor1982/ReSDMAC/releases/latest)
+The gerbers for ordering PCBs can be found in the `Manufacturers` folder within `Kicad_Outputs_vx.x.zip` in the [latest release](https://github.com/mbtaylor1982/ReSDMAC/releases/latest)
 
 ### Layer Sequence
 
@@ -38,7 +39,7 @@ The gerbers for ordering PCBs can be found in the `Manufacturers` folder within 
 
 1. Upload the gerber file labeled `ReSDMAC-_PCBWay_compress.zip`, this contains the gerbers specific to JLCPCB
 2. Select `Material Type` = `FR-4 TG155`, this is recommended for 4 layer PCBs like this
-3. Set `Mark on PCB` to `Order Number (Specify Posistion)`. "JLCJLCJLCJLC" will be replaced with the order number on the silkscreen.
+3. Set `Mark on PCB` to `Order Number (Specify Position)`. "JLCJLCJLCJLC" will be replaced with the order number on the silkscreen.
 
 ##### PCB Assembly
 
@@ -47,4 +48,37 @@ The gerbers for ordering PCBs can be found in the `Manufacturers` folder within 
 3. Set `PCBA Qty` to match the previous step.
 4. click next
 5. Upload the [BOM file](https://github.com/mbtaylor1982/ReSDMAC/wiki/bom_JLC.csv)
-6. Upload the [posistions cpl file](https://github.com/mbtaylor1982/ReSDMAC/wiki/positions_JLC.csv)
+6. Upload the [positions cpl file](https://github.com/mbtaylor1982/ReSDMAC/wiki/positions_JLC.csv)
+
+## Assembly Notes
+
+### If Using JLCPCB Assembly Service
+
+JLCPCB will assemble most SMD components. You will need to manually install:
+
+- **U7 or U8**: The PLCC-84 plug (either Winslow or DIY version)
+
+### Manual Assembly Tips
+
+If assembling components yourself:
+
+- Use a hot air rework station or reflow oven for the BGA FPGA (U1)
+- TSSOP-48 packages (U3-U6) can be hand soldered with fine-tip iron and flux
+- Start with smaller components (capacitors, resistors) before larger ICs
+- Use the [Interactive BOM](https://github.com/mbtaylor1982/ReSDMAC/wiki/ReSDMAC-ibom.html) to locate component positions
+
+### Tools Required
+
+- Soldering iron with fine tip (for through-hole and TSSOP)
+- Hot air station or reflow capability (for BGA)
+- Flux and solder (leaded solder recommended for easier reflow)
+- Magnification (loupe or microscope for inspection)
+- Multimeter (for continuity checks)
+
+## Testing After Assembly
+
+1. **Visual Inspection**: Check for solder bridges, especially on fine-pitch components
+2. **Continuity Check**: Verify no shorts between VCC and GND
+3. **Program the FPGA**: Follow the [Programming Guide](https://github.com/mbtaylor1982/ReSDMAC/wiki/Programming)
+4. **Install in A3000**: Insert the ReSDMAC into the SDMAC socket
+5. **Boot Test**: Power on and verify the system boots normally with SCSI devices detected
