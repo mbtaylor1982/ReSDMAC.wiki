@@ -29,3 +29,25 @@ Details of the state machines within the SDMAC.
 ## [Development Environment](https://github.com/mbtaylor1982/ReSDMAC/wiki/DevelopmentEnvironment)
 
 How to build firmware images from source and setup an environment for development work.
+
+---
+
+## Developer Documentation
+
+Technical documentation for contributors and advanced users.
+
+### [Developer Guide](https://github.com/mbtaylor1982/ReSDMAC/wiki/DeveloperGuide)
+
+Architecture overview, repository layout, and tips for new contributors.
+
+### [ReSDMAC Registers](https://github.com/mbtaylor1982/ReSDMAC/wiki/ReSDMAC-Registers)
+
+Documentation for ReSDMAC-specific registers (VERSION, FLASH, DSP, etc.) that extend the original SDMAC.
+
+### [Timing Constraints](https://github.com/mbtaylor1982/ReSDMAC/wiki/TimingConstraints)
+
+Critical timing constraints, CDC notes, and MC68030/WD33C93 timing specifications.
+
+### [Clock Architecture](https://github.com/mbtaylor1982/ReSDMAC/wiki/ClockArchitecture)
+
+Details of the 100MHz clock architecture and phase-based timing system.
