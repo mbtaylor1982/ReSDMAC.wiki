@@ -5,7 +5,7 @@ This is a work in progress and new content will be added as required / suggested
 ## Updates
 
 ### 2026-11-22 
-#### [Tracking down the DMA flush bugs](https://github.com/mbtaylor1982/ReSDMAC/wiki/DMA_UPDATE/DMA_PROJECT_UPDATE)
+#### [Tracking down the DMA flush bugs](https://github.com/mbtaylor1982/ReSDMAC/wiki/DMA_PROJECT_UPDATE)
 The latest update on `stable-update-release` is a fairly big step towards getting DMA into a state we can trust.
 
 
